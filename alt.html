@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>altritzcore</title>
+
+<style>
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* LOCK SCREEN */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+input {
+    padding: 10px;
+    border: 2px solid red;
+    background: black;
+    color: white;
+    outline: none;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+.hidden {
+    display: none;
+}
+
+h1 {
+    margin-top: 30px;
+    font-size: 42px;
+    letter-spacing: 2px;
+}
+
+.container {
+    border: 2px solid red;
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px red;
+}
+
+.love-text {
+    color: pink;
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: pink;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+    <h2>enter password 🖤</h2>
+    <input type="password" id="password" placeholder="...">
+    <button onclick="checkPassword()">enter</button>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainContent" class="hidden">
+
+<h1>Welcome to Apple Valley</h1>
+
+<div class="container">
+    <h2>Daily Love 💌</h2>
+    <p>You are my favorite person in the entire universe.</p>
+    <p>I’m so lucky to have you every day.</p>
+</div>
+
+<div class="container">
+    <h2>Affirmations 🌙</h2>
+    <p id="affirmation"></p>
+</div>
+
+<div class="container">
+    <h2>For You 🖤</h2>
+
+    <!-- ADD YOUR KUROMI GIF -->
+    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdjUxZzBqeGE4OTBsaXdjbTR2MWIyc2lqZzFncTlkem40cXBidGozOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cQSjIBgUC2NbMKEm9q/giphy.gif" width="200">
+
+    <p class="love-text">i love you &lt;3</p>
+
+    <br>
+
+    <button onclick="playMusic()">play our song 🎵</button>
+
+    <audio id="song">
+        <source src="<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2XgTw2co6xv95TmKpMcL70?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<div class="container">
+    <h2>Important Dates 📅</h2>
+    <p>May 22nd – Anniversary</p>
+    <p>July 26th – Marriage Anniversary</p>
+    <p>August 28th – Apple’s Birthday</p>
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+function checkPassword() {
+    const correctPassword = "applejuice";
+    const input = document.getElementById("password").value;
+
+    if (input === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").classList.remove("hidden");
+    } else {
+        alert("nope 💔");
+    }
+}
+
+/* DAILY AFFIRMATIONS (changes based on date) */
+const affirmations = [
+    "You are deeply loved 💖",
+    "You make my life brighter 🌙",
+    "I choose you every single day 🖤",
+    "You are enough, always ✨",
+    "You are my safe place 🫶",
+    "You mean everything to me ❤️",
+    "You are my favorite person ever 💞"
+];
+
+const today = new Date();
+const index = (today.getFullYear() + today.getMonth() + today.getDate()) % affirmations.length;
+document.getElementById("affirmation").innerText = affirmations[index];
+
+/* FLOATING HEARTS */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 250);
+
+/* MUSIC */
+function playMusic() {
+    const song = document.getElementById("song");
+    song.play();
+}
+
+</script>
+
+</body>
+</html>
